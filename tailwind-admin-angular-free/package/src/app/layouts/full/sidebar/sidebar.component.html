@@ -3,7 +3,7 @@
     <app-branding></app-branding>
   </div>
 
-  @if(showToggle) {
+  @if (showToggle()) {
   <a href="javascript:void(0)" (click)="toggleMobileNav.emit()"
     class="flex justify-center ng-star-inserted size-10! items-center text-sm">
   </a>

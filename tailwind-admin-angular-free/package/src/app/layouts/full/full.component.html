@@ -1,17 +1,17 @@
-<span [dir]="options.dir!">
+<span [dir]="options().dir">
   <mat-sidenav-container class="mainWrapper blue_theme light-theme" autosize autoFocus dir="ltr">
     <!-- ============================================================== -->
     <!-- Vertical Sidebar -->
     <!-- ============================================================== -->
 
-    <mat-sidenav #leftsidenav [mode]="isOver ? 'over' : 'side'" [opened]="!isOver"
-      (openedChange)="onSidenavOpenedChange($event)" (closedStart)="onSidenavClosedStart()" class="sidebarNav">
+    <mat-sidenav #leftsidenav [mode]="isOver() ? 'over' : 'side'" [opened]="!isOver()"
+      class="sidebarNav">
       <div class="flex-layout flex flex-col h-full">
-        <app-sidebar (toggleMobileNav)="sidenav.toggle()" [showToggle]="isOver"></app-sidebar>
+        <app-sidebar (toggleMobileNav)="leftsidenav.toggle()" [showToggle]="isOver()"></app-sidebar>
         <ng-scrollbar class="relative" style="height: 100%">
           <mat-nav-list class="sidebar-list">
             @for(item of navItems; track item) {
-            <app-nav-item [item]="item" (notify)="sidenav.toggle()" class="top-parent">
+            <app-nav-item [item]="item" (notify)="leftsidenav.toggle()" class="top-parent">
             </app-nav-item>
             }
           </mat-nav-list>
@@ -37,12 +37,9 @@
     <!-- ============================================================== -->
     <mat-sidenav-content class="contentWrapper" #content>
 
-      <app-header [showToggle]="!isOver" (toggleCollapsed)="toggleCollapsed()" (toggleMobileNav)="sidenav.toggle()"
-        (toggleMobileFilterNav)="toggleFilterNav()" (optionsChange)="receiveOptions($event)"></app-header>
+      <app-header [showToggle]="!isOver()" (toggleMobileNav)="leftsidenav.toggle()"></app-header>
 
-      <main class="pageWrapper" [ngClass]="{
-          maxWidth: options.boxed
-        }">
+      <main class="pageWrapper" [class.maxWidth]="options().boxed">
 
         <!-- ============================================================== -->
         <!-- Outlet -->

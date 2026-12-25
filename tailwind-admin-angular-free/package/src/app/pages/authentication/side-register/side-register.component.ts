@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { CoreService } from 'src/app/services/core.service';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -12,9 +11,7 @@ import { MaterialModule } from 'src/app/material.module';
   templateUrl: './side-register.component.html',
 })
 export class AppSideRegisterComponent {
-  options = this.settings.getOptions();
-
-  constructor(private settings: CoreService, private router: Router) {}
+  constructor(private router: Router) {}
 
   form = new FormGroup({
     uname: new FormControl('', [Validators.required, Validators.minLength(6)]),

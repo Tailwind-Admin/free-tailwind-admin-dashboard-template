@@ -1,6 +1,6 @@
 export interface AppSettings {
   dir: 'ltr' | 'rtl';
-  theme: string;
+  theme: 'light' | 'dark';
   sidenavOpened: boolean;
   sidenavCollapsed: boolean;
   boxed: boolean;

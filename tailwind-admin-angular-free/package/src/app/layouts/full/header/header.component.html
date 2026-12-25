@@ -2,7 +2,7 @@
 
 
   <!-- Mobile Menu -->
-  @if(!showToggle) {
+  @if (!showToggle()) {
   <button mat-icon-button (click)="toggleMobileNav.emit()" class="flex justify-center">
     <i class="iconify flex" data-icon="solar:hamburger-menu-linear"></i>
   </button>
@@ -20,13 +20,13 @@
   <span class="flex-auto"></span>
 
 
-  @if(options.theme=='light'){
+  @if (options().theme === 'light') {
   <button mat-icon-button aria-label="lightdark" class="flex justify-center" (click)="setlightDark('dark')">
-    <i-tabler class="flex" [name]="'moon'"></i-tabler>
+    <tabler-icon class="flex" icon="moon"></tabler-icon>
   </button>
   }@else{
   <button mat-icon-button aria-label="lightdark" class="flex justify-center" (click)="setlightDark('light')">
-    <i-tabler class="flex" [name]="'sun'"></i-tabler>
+    <tabler-icon class="flex" icon="sun"></tabler-icon>
   </button>
   }
 
