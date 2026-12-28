@@ -1,35 +1,33 @@
-@if(item.navCap){
+@if (item().navCap) {
 <div mat-subheader class="nav-caption">
-  {{ item.navCap }}
+  {{ item().navCap }}
 </div>
-} @if(!item.navCap && !item.external && !item.twoLines) {
-<a mat-list-item (click)="onItemSelected(item)" [ngClass]="{
-    'mat-toolbar mat-primary activeMenu': item.route
-      ? router.isActive(item.route, true)
-      : false,
-    expanded: expanded, activemenu: isChildActive(item),
-    disabled: item.disabled
-  }" class="menu-list-item">
-  <span class="iconify routeIcon" matListItemIcon [attr.data-icon]="item.iconName"></span>
-  <span class="hide-menu">{{ item.displayName }}</span>
+}
+
+@if (!item().navCap && !item().external && !item().twoLines) {
+<a mat-list-item (click)="onItemSelected()" class="menu-list-item" [class.mat-toolbar]="active()"
+  [class.mat-primary]="active()" [class.activeMenu]="active()" [class.expanded]="expanded()"
+  [class.activemenu]="childActive()" [class.disabled]="item().disabled">
+  <span class="iconify routeIcon" matListItemIcon [attr.data-icon]="item().iconName"></span>
+  <span class="hide-menu">{{ item().displayName }}</span>
   <div class="flex items-center gap-4">
-    @if(item.children && item.children.length) {
-    @if(item.chip) {
+    @if (item().children?.length) {
+    @if (item().chip) {
     <span>
-      <span class="{{ item.chipClass }} px-2 py-1 item-chip font-medium rounded-full ">{{ item.chipContent }}</span>
+      <span class="{{ item().chipClass }} px-2 py-1 item-chip font-medium rounded-full ">{{ item().chipContent }}</span>
     </span>
     }
-    <span class="arrow-icon" fxFlex>
-      <span fxFlex></span>
-      <mat-icon [@indicatorRotate]="expanded ? 'expanded' : 'collapsed'">
+    <span class="arrow-icon">
+      <span></span>
+      <mat-icon class="transition-transform duration-200" [class.rotate-180]="expanded()">
         expand_more
       </mat-icon>
     </span>
     }
   </div>
-  @if(item.chip && !item.children ) {
+  @if (item().chip && !item().children) {
   <span>
-    <span class="{{ item.chipClass }} px-2 py-1 item-chip font-medium rounded-full ">{{ item.chipContent }}</span>
+    <span class="{{ item().chipClass }} px-2 py-1 item-chip font-medium rounded-full ">{{ item().chipContent }}</span>
   </span>
   }
 </a>
@@ -37,20 +35,22 @@
 
 <!-- external Link -->
 
-@if(!item.navCap && item.external) {
-<mat-list-item (click)="openExternalLink(item.route)" class="menu-list-item" target="_blank">
-  <span class="iconify routeIcon" matListItemIcon [attr.data-icon]="item.iconName"></span>
-  <span class="hide-menu">{{ item.displayName }} </span>
-  @if(item.chip) {
+@if (!item().navCap && item().external) {
+<mat-list-item (click)="openExternalLink(item().route)" class="menu-list-item" target="_blank">
+  <span class="iconify routeIcon" matListItemIcon [attr.data-icon]="item().iconName"></span>
+  <span class="hide-menu">{{ item().displayName }} </span>
+  @if (item().chip) {
   <span>
-    <span class="{{ item.chipClass }} px-2 py-1 item-chip font-medium rounded-full ">{{ item.chipContent }}</span>
+    <span class="{{ item().chipClass }} px-2 py-1 item-chip font-medium rounded-full ">{{ item().chipContent }}</span>
   </span>
   }
 </mat-list-item>
 }
 
 <!-- children -->
-@if(expanded) { @for(child of item.children; track child) {
-<app-nav-item [item]="child" (click)="onSubItemSelected(child)" [depth]="depth + 1">
+@if (expanded()) {
+@for (child of item().children; track child) {
+<app-nav-item [item]="child" (click)="onSubItemSelected(child)" [depth]="depth() + 1">
 </app-nav-item>
-} }
+}
+}

@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { NgApexchartsModule } from 'ng-apexcharts';
 import { MaterialModule } from 'src/app/material.module';
 
 interface stats {
@@ -13,7 +12,7 @@ interface stats {
 
 @Component({
   selector: 'app-recent-transactions',
-  imports: [NgApexchartsModule, MaterialModule],
+  imports: [MaterialModule],
   templateUrl: './recent-transactions.component.html',
 })
 export class AppRecentTransactionsComponent {

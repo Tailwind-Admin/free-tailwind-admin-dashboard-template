@@ -1,80 +1,36 @@
-import {
-  Component,
-  Output,
-  EventEmitter,
-  Input,
-  ViewEncapsulation,
-} from '@angular/core';
-import { CoreService } from 'src/app/services/core.service';
-import { MatDialog } from '@angular/material/dialog';
-import { navItems } from '../sidebar/sidebar-data';
-import { TranslateService } from '@ngx-translate/core';
-import { TablerIconsModule } from 'angular-tabler-icons';
-import { MaterialModule } from 'src/app/material.module';
+import { Component, ViewEncapsulation, inject, input, output } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { TablerIconComponent } from '@tabler/icons-angular';
 
-import { FormsModule } from '@angular/forms';
-import { NgScrollbarModule } from 'ngx-scrollbar';
-import { AppSettings } from 'src/app/config';
+import { MaterialModule } from 'src/app/material.module';
+import { CoreService } from 'src/app/services/core.service';
 
-interface notifications {
+interface Notification {
   id: number;
   img: string;
   title: string;
   subtitle: string;
-}
-
-interface profiledd {
-  id: number;
-  img: string;
-  title: string;
-  subtitle: string;
-  link: string;
 }
 
 @Component({
   selector: 'app-header',
-  imports: [
-    RouterModule,
-    NgScrollbarModule,
-    TablerIconsModule,
-    MaterialModule
-  ],
+  imports: [RouterModule, TablerIconComponent, MaterialModule],
   templateUrl: './header.component.html',
-  encapsulation: ViewEncapsulation.None
+  encapsulation: ViewEncapsulation.None,
 })
 export class HeaderComponent {
-  @Input() showToggle = true;
-  @Input() toggleChecked = false;
-  @Output() toggleMobileNav = new EventEmitter<void>();
-  @Output() toggleMobileFilterNav = new EventEmitter<void>();
-  @Output() toggleCollapsed = new EventEmitter<void>();
+  private readonly settings = inject(CoreService);
 
-  showFiller = false;
+  readonly showToggle = input(true);
+  readonly toggleMobileNav = output<void>();
 
-  @Output() optionsChange = new EventEmitter<AppSettings>();
+  readonly options = this.settings.options;
 
-  constructor(
-    private settings: CoreService,
-    private vsidenav: CoreService,
-    public dialog: MatDialog,
-    private translate: TranslateService
-  ) {
-    translate.setDefaultLang('en');
+  setlightDark(theme: 'light' | 'dark') {
+    this.settings.setOptions({ theme });
   }
 
-  options = this.settings.getOptions();
-
-  private emitOptions() {
-    this.optionsChange.emit(this.options);
-  }
-
-  setlightDark(theme: string) {
-    this.options.theme = theme;
-    this.emitOptions();
-  }
-
-  notifications: notifications[] = [
+  readonly notifications: Notification[] = [
     {
       id: 1,
       img: '/assets/images/profile/user-1.jpg',
@@ -104,30 +60,6 @@ export class HeaderComponent {
       img: '/assets/images/profile/user-5.jpg',
       title: 'Roman Joined the Team!',
       subtitle: 'Congratulatse him',
-    },
-  ];
-
-  profiledd: profiledd[] = [
-    {
-      id: 1,
-      img: '/assets/images/svgs/icon-account.svg',
-      title: 'My Profile',
-      subtitle: 'Account Settings',
-      link: '/',
-    },
-    {
-      id: 2,
-      img: '/assets/images/svgs/icon-inbox.svg',
-      title: 'My Inbox',
-      subtitle: 'Messages & Email',
-      link: '/',
-    },
-    {
-      id: 3,
-      img: '/assets/images/svgs/icon-tasks.svg',
-      title: 'My Tasks',
-      subtitle: 'To-do and Daily Tasks',
-      link: '/',
     },
   ];
 }

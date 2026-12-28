@@ -8,7 +8,7 @@
 
 [![Tailwind Admin Template Demo Screenshot](https://tailwind-admin.github.io/tailwind-admin-documentation/assets/images/Free-dashboard.png)](https://tailwind-admin.com)
 
-### Multi-Framework UI Kit for **Next.js, React, Angular 21, Vue & Tanstack Start**
+### Multi-Framework UI Kit for **Next.js, React, Angular 22, Vue & Tanstack Start**
 
 A **free, open-source Tailwind CSS admin dashboard template** built for modern web developers.  
 Use it to rapidly build dashboards, SaaS apps, admin panels, CRM systems, and internal tools.
@@ -21,7 +21,7 @@ Use it to rapidly build dashboards, SaaS apps, admin panels, CRM systems, and in
 ✅ Supports:
 - **Next.js** : <a href="https://next-free.tailwind-admin.com/" target="_blank">Live Demo</a>
 - **React** : <a href="https://react-free.tailwind-admin.com/" target="_blank">Live Demo</a>
-- **Angular 21** : <a href="https://angular-free.tailwind-admin.com/" target="_blank">Live Demo</a>
+- **Angular 22** : <a href="https://angular-free.tailwind-admin.com/" target="_blank">Live Demo</a>
 - **Vue** : <a href="https://vue-free.tailwind-admin.com/" target="_blank">Live Demo</a>
 - **Tanstack Start** : <a href="https://tailwindadmin-tanstack-start.netlify.app/" target="_blank">Live Demo</a>
 

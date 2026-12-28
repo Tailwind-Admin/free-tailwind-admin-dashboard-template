@@ -6,3 +6,8 @@
     focus-state-layer-color: var(--mat-option-focus-state-layer-color),
   )
 );
+
+// Keep the chip spacing from before Angular Material 22 (which doubled the vertical margin)
+html .mat-mdc-chip-set .mat-mdc-chip {
+  margin-block: 4px;
+}

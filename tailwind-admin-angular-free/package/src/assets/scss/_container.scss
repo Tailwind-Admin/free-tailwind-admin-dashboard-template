@@ -82,8 +82,7 @@ a {
   display: none;
 }
 
-.ng-scroll-viewport[_nghost-ng-c2407083653]>.ng-scroll-content[_ngcontent-ng-c2407083653],
-.ng-scrollbar-external-viewport[_nghost-ng-c2407083653] .ng-scroll-viewport>.ng-scroll-content {
+.ng-scroll-viewport > .ng-scroll-content {
   width: 100% !important;
 }
 

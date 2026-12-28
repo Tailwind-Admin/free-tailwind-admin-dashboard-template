@@ -3,7 +3,7 @@
     <mat-card-title>Monthly Earnings</mat-card-title>
     <div class="m-l-auto">
       <button class="bg-secondary rounded-full flex items-center justify-center size-12!">
-        <i-tabler name="currency-dollar" class="text-white flex"></i-tabler>
+        <tabler-icon icon="currency-dollar" class="text-white flex"></tabler-icon>
       </button>
     </div>
   </mat-card-header>
@@ -11,7 +11,7 @@
     <h4 class="text-xl">$6,820</h4>
     <div class="flex items-center mt-2.5">
       <button class="bg-light-error rounded-full flex items-center justify-center text-error size-5.5!">
-        <i-tabler name="arrow-down-right" class="size-4! flex"></i-tabler>
+        <tabler-icon icon="arrow-down-right" class="size-4! flex"></tabler-icon>
       </button>
       <div class="text-sm font-semibold ml-3">+9%</div>
       <div class="text-sm font-normal ml-1 text-muted">last year</div>
@@ -21,8 +21,6 @@
   <!-- ---------------------------- -->
   <!-- charts here -->
   <!-- ---------------------------- -->
-  <apx-chart [series]="monthlyChart.series" [dataLabels]="monthlyChart.dataLabels" [chart]="monthlyChart.chart"
-    [legend]="monthlyChart.legend" [colors]="monthlyChart.colors" [stroke]="monthlyChart.stroke"
-    [tooltip]="monthlyChart.tooltip" [plotOptions]="monthlyChart.plotOptions" [fill]="monthlyChart.fill"
-    [responsive]="monthlyChart.responsive"></apx-chart>
+  <apx-chart [series]="monthlyChart.series" [chart]="monthlyChart.chart" [stroke]="monthlyChart.stroke"
+    [tooltip]="monthlyChart.tooltip" [fill]="monthlyChart.fill"></apx-chart>
 </mat-card>

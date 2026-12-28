@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 
-import { CarouselModule } from 'ngx-owl-carousel-o';
 import { MaterialModule } from 'src/app/material.module';
 
 interface topcards {
@@ -13,29 +12,10 @@ interface topcards {
 
 @Component({
   selector: 'app-top-cards',
-  imports: [MaterialModule, CarouselModule],
+  imports: [MaterialModule],
   templateUrl: './top-cards.component.html',
 })
 export class AppTopCardsComponent {
-
-  customOptions = {
-    loop: true,
-    margin: 24,
-    autoplay: true,
-    autoplayTimeout: 0,          // no delay
-    autoplaySpeed: 8000,         // controls how slow/smooth it moves
-    smartSpeed: 8000,            // sync with autoplaySpeed
-    slideTransition: 'linear',   // important for smooth effect
-    dots: false,
-    nav: false,
-    autoplayHoverPause: false,
-    responsive: {
-      0: { items: 2 },
-      600: { items: 4 },
-      1000: { items: 6 }
-    }
-  };
-
 
   topcards: topcards[] = [
     {
